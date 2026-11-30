@@ -128,6 +128,17 @@ export type Presentacion = {
 
 export const PRESENTACIONES: Presentacion[] = [];
 
+/** Una charla que se da en horario de clase: sale en el calendario y no quita ninguna clase. */
+export type Charla = {
+  fecha: string;
+  titulo: string;
+  inicio: string;
+  fin: string;
+  modulo?: ModuloId;
+};
+
+export const CHARLAS: Charla[] = [];
+
 export const EXAMENES: Examen[] = [
   { fecha: '2026-11-12', modulo: 'PIA', titulo: 'Examen de Programación' },
 ];
@@ -238,6 +249,7 @@ export type ConfigHorario = {
   cambios: CambioDia[];
   examenes?: Examen[];
   presentaciones?: Presentacion[];
+  charlas?: Charla[];
 };
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -378,6 +390,24 @@ export function validarHorario(d: unknown): string | null {
         return `presentaciones (${x.desde}): sin tiene que ser una lista de fechas`;
     }
   }
+  if (d.charlas !== undefined) {
+    if (!Array.isArray(d.charlas)) return 'charlas: tiene que ser una lista';
+    for (const x of d.charlas) {
+      if (
+        !esObjeto(x) ||
+        !esFecha(x.fecha) ||
+        typeof x.titulo !== 'string' ||
+        !x.titulo ||
+        !HORA.test(String(x.inicio)) ||
+        !HORA.test(String(x.fin))
+      )
+        return 'charlas: cada una necesita fecha, titulo, inicio y fin (HH:MM)';
+      if (String(x.fin) <= String(x.inicio))
+        return `charlas (${x.fecha}): el fin tiene que ser después del inicio`;
+      if (x.modulo !== undefined && !esModulo(x.modulo, ids))
+        return `charlas (${x.fecha}): módulo desconocido`;
+    }
+  }
   if (!Array.isArray(d.cambios)) return 'cambios: falta';
   for (const x of d.cambios) {
     if (!esObjeto(x) || !esFecha(x.fecha)) return 'cambios: cada uno necesita fecha';
@@ -418,6 +448,7 @@ const HORARIO_INCLUIDO: ConfigHorario = {
   cambios: [],
   examenes: clonar(EXAMENES),
   presentaciones: clonar(PRESENTACIONES),
+  charlas: clonar(CHARLAS),
 };
 
 /** El horario que lleva la app de serie (el mismo que public/horario.json al publicarlo). */
@@ -449,6 +480,7 @@ export function aplicarHorario(d: unknown): string | null {
   reemplazar(CAMBIOS, c.cambios);
   reemplazar(EXAMENES, c.examenes ?? []);
   reemplazar(PRESENTACIONES, c.presentaciones ?? []);
+  reemplazar(CHARLAS, c.charlas ?? []);
   c.trimestres.forEach((t, i) => {
     TRIMESTRES[i].desde = t.desde;
     TRIMESTRES[i].hasta = t.hasta;
@@ -484,6 +516,7 @@ export function aplicarSinGrupo() {
   reemplazar(CAMBIOS, []);
   reemplazar(EXAMENES, []);
   reemplazar(PRESENTACIONES, []);
+  reemplazar(CHARLAS, []);
   notificarHorario();
 }
 
@@ -541,6 +574,10 @@ export function eventoSinClase(d: Date): DiaSinClase | null {
 /** Los exámenes de un día (fecha «YYYY-MM-DD»). */
 export const examenesDelDia = (fecha: string): Examen[] =>
   EXAMENES.filter((x) => x.fecha === fecha);
+
+/** Las charlas de un día (fecha «YYYY-MM-DD»), por hora de inicio. */
+export const charlasDelDia = (fecha: string): Charla[] =>
+  CHARLAS.filter((x) => x.fecha === fecha).sort((a, b) => a.inicio.localeCompare(b.inicio));
 
 /**
  * Las presentaciones de un día (fecha «YYYY-MM-DD»): solo dentro de su ventana y solo si ese día

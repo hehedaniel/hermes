@@ -6,6 +6,14 @@ Las notas de cada release del APK salen de aquí.
 
 ## [Sin publicar]
 
+## [2.9.0] - 2026-11-30
+
+### Añadido
+- **Charlas en clase en el calendario.** Las charlas que se dan en horario de clase salen en azul, con su hora, y no quitan ninguna clase. Ya está la charla sobre IA del 1 de diciembre (16:30–17:30).
+
+### Cambiado
+- **La tarjeta de la clase actual o siguiente, en Pendientes, se puede tocar** y te lleva al curso de ese módulo.
+
 ## [2.8.1] - 2026-11-24
 
 ### Cambiado

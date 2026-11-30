@@ -9,6 +9,14 @@ export type NovedadVersion = { version: string; titulo: string; puntos: string[]
 
 export const NOVEDADES_APP: NovedadVersion[] = [
   {
+    version: '2.9.0',
+    titulo: 'Charlas en el calendario',
+    puntos: [
+      'Las charlas que se dan en clase salen en azul con su hora, sin quitar ninguna clase.',
+      'En Pendientes, tocar la clase actual o la siguiente abre ese módulo.',
+    ],
+  },
+  {
     version: '2.8.1',
     titulo: 'Presentaciones más claras',
     puntos: [

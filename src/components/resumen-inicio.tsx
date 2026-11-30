@@ -8,9 +8,9 @@ import { Pressable, View } from 'react-native';
 import { Etiqueta, O, Punto, T, Tarjeta, useMovil } from '@/components/obs';
 import type { Entrega } from '@/lib/data';
 import { diaMesHora, quedan } from '@/lib/format';
-import { AULA, MODULOS, SIN_GRUPO } from '@/lib/horario';
+import { AULA, MODULOS, moduloDe, SIN_GRUPO } from '@/lib/horario';
 import { proximaClase, proximoExamen, resumenFaltas } from '@/lib/resumen-inicio';
-import { useAsignaturas } from '@/lib/store';
+import { useAsignaturas, useMoodle } from '@/lib/store';
 import { useFaltas } from '@/lib/use-faltas';
 
 const ROJO = '#FF1744';
@@ -61,10 +61,15 @@ export function ResumenInicio({
 }) {
   const movil = useMovil();
   const info = useAsignaturas();
+  const { snapshot } = useMoodle();
   const { marcas, limite } = useFaltas();
   const ms = ahora.getTime();
 
   const clase = proximaClase(ahora);
+  // El curso de Moodle de esa clase, para poder abrirlo al tocar la tarjeta
+  const cursoClase = clase
+    ? (snapshot?.courses ?? []).find((c) => moduloDe(c.fullname) === clase.modulo)
+    : undefined;
   const proxima = abiertas.find((e) => e.fecha && e.fecha * 1000 > ms) ?? abiertas[0];
   const examen = proximoExamen(ahora);
   const faltas = resumenFaltas(marcas, ahora, limite);
@@ -80,7 +85,17 @@ export function ResumenInicio({
   return (
     <View
       style={{ flexDirection: 'row', flexWrap: movil ? 'wrap' : 'nowrap', gap: movil ? 10 : 14 }}>
-      <Cuadro etiqueta={clase?.enCurso ? 'Ahora en clase' : 'Próxima clase'}>
+      <Cuadro
+        etiqueta={clase?.enCurso ? 'Ahora en clase' : 'Próxima clase'}
+        onPress={
+          cursoClase
+            ? () =>
+                router.push({
+                  pathname: '/curso/[id]',
+                  params: { id: String(cursoClase.id), nombre: cursoClase.fullname },
+                })
+            : undefined
+        }>
         {clase ? (
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

@@ -84,3 +84,30 @@ test('presentaciones: solo los días de la ventana en que hay clase de ese módu
   );
   h.aplicarHorario(base);
 });
+
+test('charlas: salen ese día, ordenadas, y no cambian las clases', () => {
+  const base = h.horarioIncluido();
+  const cfg = {
+    ...base,
+    charlas: [
+      { fecha: '2026-12-01', titulo: 'B', inicio: '17:00', fin: '17:30' },
+      { fecha: '2026-12-01', titulo: 'A', inicio: '16:30', fin: '17:00' },
+    ],
+  };
+  const antes = JSON.stringify(h.horarioDelDia(new Date(2026, 11, 1, 12)));
+  assert.equal(h.aplicarHorario(cfg), null);
+  assert.deepEqual(
+    h.charlasDelDia('2026-12-01').map((x) => x.titulo),
+    ['A', 'B'],
+  );
+  assert.equal(h.charlasDelDia('2026-12-02').length, 0);
+  assert.equal(JSON.stringify(h.horarioDelDia(new Date(2026, 11, 1, 12))), antes);
+  assert.notEqual(
+    h.aplicarHorario({
+      ...base,
+      charlas: [{ fecha: '2026-12-01', titulo: 'x', inicio: '18:00', fin: '17:00' }],
+    }),
+    null,
+  );
+  h.aplicarHorario(base);
+});

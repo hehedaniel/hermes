@@ -24,6 +24,7 @@ import {
   eventoSinClase,
   examenesDelDia,
   presentacionesDelDia,
+  charlasDelDia,
   horarioDelDia,
   limitarMes,
   motivoSinClase,
@@ -50,6 +51,8 @@ const deClave = (k: string) => {
 /** Semanas (lunes a domingo) que cubren el mes. */
 /** Violeta: no se confunde con el rojo de los festivos, el ámbar de formación ni el lima de hoy. */
 const COLOR_EXAMEN = '#FF1744';
+/** Charlas en clase: azul cielo, borde sólido fino. No tapan las clases. */
+const COLOR_CHARLA = '#38BDF8';
 /** Presentaciones/defensas: del color de la asignatura, con borde discontinuo para distinguirlas de un examen. */
 const conAlfa = (color: string, alfa: number) =>
   /^#[0-9a-fA-F]{6}$/.test(color)
@@ -264,6 +267,7 @@ export function CalendarioObsidiana() {
                         : '#E0564C';
                     const examenes = examenesDelDia(k);
                     const presentaciones = presentacionesDelDia(k);
+                    const charlas = charlasDelDia(k);
                     const colorPres = presentaciones.length
                       ? info(0, MODULOS[presentaciones[0].modulo].nombre).color
                       : ZINC.z500;
@@ -345,12 +349,18 @@ export function CalendarioObsidiana() {
                             {eventos ? <Punto color={ZINC.z500} size={5} /> : null}
                             {examenes.length ? <Punto color={COLOR_EXAMEN} size={7} /> : null}
                             {presentaciones.length ? <Punto color={colorPres} size={6} /> : null}
+                            {charlas.length ? <Punto color={COLOR_CHARLA} size={6} /> : null}
                           </View>
                         ) : (
                           <View style={{ gap: 2 }}>
                             {examenes.length ? (
                               <T k="mono" up w={700} s={9.5} ls={0.05} c={COLOR_EXAMEN}>
                                 Examen
+                              </T>
+                            ) : null}
+                            {charlas.length ? (
+                              <T k="mono" up w={700} s={9.5} ls={0.05} c={COLOR_CHARLA}>
+                                Charla
                               </T>
                             ) : null}
                             {presentaciones.length ? (
@@ -439,6 +449,7 @@ function PanelDia({
   const horario = horarioDelDia(dia);
   const examenes = examenesDelDia(claveDia(dia));
   const presentaciones = presentacionesDelDia(claveDia(dia));
+  const charlas = charlasDelDia(claveDia(dia));
   const ev = eventoSinClase(dia);
   const agenda = [...eventos].sort(
     (a, b) => Number(b.todoElDia) - Number(a.todoElDia) || a.inicio - b.inicio,
@@ -494,6 +505,30 @@ function PanelDia({
             </T>
             <T k="mono" up s={9.5} ls={0.05} c={ZINC.z300}>
               {MODULOS[x.modulo].nombre}
+            </T>
+          </View>
+        ))}
+
+        {charlas.map((x) => (
+          <View
+            key={x.titulo + x.inicio}
+            style={{
+              marginBottom: 14,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: COLOR_CHARLA,
+              backgroundColor: 'rgba(56,189,248,0.10)',
+              padding: 14,
+              gap: 4,
+            }}>
+            <T k="mono" up w={700} s={10} ls={0.2} c={COLOR_CHARLA}>
+              Charla · {x.inicio}–{x.fin}
+            </T>
+            <T w={700} s={15} lh={20} c={ZINC.z100}>
+              {x.titulo}
+            </T>
+            <T k="mono" s={10} c={ZINC.z300}>
+              En horario de clase: no se pierde ninguna clase
             </T>
           </View>
         ))}

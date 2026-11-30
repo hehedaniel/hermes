@@ -214,5 +214,13 @@
       "modulo": "PIA",
       "titulo": "Presentación práctica I EDA 2026"
     }
+  ],
+  "charlas": [
+    {
+      "fecha": "2026-12-01",
+      "titulo": "Charla sobre IA",
+      "inicio": "16:30",
+      "fin": "17:30"
+    }
   ]
 }
