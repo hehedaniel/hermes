@@ -1,0 +1,12 @@
+{
+  "moodle_url": "https://educacionadistancia.juntadeandalucia.es/centros/huelva",
+  "subcarpeta": "Moodle",
+  "avisar_dias": 3,
+  "descargar_paginas": true,
+  "crear_accesos_url": true,
+  "crear_carpetas": true,
+  "cursos_ignorados": [
+    "Punto de encuentro"
+  ],
+  "cursos": {}
+}
