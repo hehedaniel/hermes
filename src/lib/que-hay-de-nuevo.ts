@@ -9,6 +9,14 @@ export type NovedadVersion = { version: string; titulo: string; puntos: string[]
 
 export const NOVEDADES_APP: NovedadVersion[] = [
   {
+    version: '2.9.1',
+    titulo: 'Faltas por trimestres reales',
+    puntos: [
+      'En IA y Big Data hay dos trimestres: hasta el 18 de febrero (evaluación) y hasta el 12 de mayo.',
+      'El selector de faltas se adapta a los trimestres de tu grupo.',
+    ],
+  },
+  {
     version: '2.9.0',
     titulo: 'Charlas en el calendario',
     puntos: [

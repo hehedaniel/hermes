@@ -1,7 +1,7 @@
 {
   "v": 1,
   "inicio": "2026-09-28",
-  "fin": "2027-06-22",
+  "fin": "2027-05-12",
   "franjas": [
     {
       "inicio": "15:45",
@@ -55,15 +55,11 @@
   "trimestres": [
     {
       "desde": "2026-09-28",
-      "hasta": "2026-12-22"
+      "hasta": "2027-02-18"
     },
     {
-      "desde": "2026-12-23",
-      "hasta": "2027-03-19"
-    },
-    {
-      "desde": "2027-03-22",
-      "hasta": "2027-06-22"
+      "desde": "2027-02-19",
+      "hasta": "2027-05-12"
     }
   ],
   "sinClase": [
@@ -183,6 +179,16 @@
       "fecha": "2026-10-20",
       "modulo": "SAA",
       "motivo": "Sin clase de Aprendizaje Automático"
+    },
+    {
+      "fecha": "2026-12-18",
+      "modulo": "SBD",
+      "motivo": "Sin clase de Sistemas de Big Data"
+    },
+    {
+      "fecha": "2026-12-18",
+      "modulo": "PIA",
+      "motivo": "Sin clase de Programación de Interfaces de Aplicación"
     }
   ],
   "cambios": [],

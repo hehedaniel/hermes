@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test, { afterEach } from 'node:test';
 
-import { horasDelDia, resumen, TRIMESTRES } from '../src/lib/faltas';
+import { horasDelDia, PERIODOS, resumen, TRIMESTRES } from '../src/lib/faltas';
 import {
   eventoSinClase,
   aplicarHorario,
@@ -88,7 +88,7 @@ test('las fechas de los trimestres y del curso se pueden cambiar', () => {
   c.trimestres[0].hasta = '2026-12-21';
   assert.equal(aplicarHorario(c), null);
   assert.equal(TRIMESTRES[0].hasta, '2026-12-21');
-  assert.equal(TRIMESTRES[2].hasta, '2027-06-25');
+  assert.equal(TRIMESTRES[TRIMESTRES.length - 1].hasta, '2027-06-25');
   const r = resumen({}, TRIMESTRES[0], dia(2026, 11, 2), 0.1);
   assert.ok(r.SBD.total > 0);
 });
@@ -101,7 +101,8 @@ test('un horario mal escrito se rechaza con su motivo y no cambia nada', () => {
     ['franjas', (c) => (c.horario['2'] = ['SAA'])],
     ['hora', (c) => (c.franjas[0].inicio = '25:99')],
     ['sinClase', (c) => c.sinClase.push({ desde: '2026-02-30', motivo: 'x' })],
-    ['trimestres', (c) => c.trimestres.pop()],
+    ['trimestres', (c) => (c.trimestres[0].hasta = '2026-01-01')],
+    ['4 trimestres', (c) => c.trimestres.push(...c.trimestres, ...c.trimestres)],
     ['cambio', (c) => c.cambios.push({ fecha: '2026-11-11', horario: ['PIA'] })],
   ];
   for (const [nombre, rompe] of malos) {
@@ -179,4 +180,23 @@ test('los días de formación llevan hora, descripción y enlace, y se validan',
   const c = horarioIncluido();
   c.sinClase[0].inicio = '5pm';
   assert.ok(typeof aplicarHorario(c) === 'string');
+});
+
+test('un grupo puede tener 2 o 3 trimestres y el selector de faltas los sigue', () => {
+  const c = horarioIncluido();
+  c.trimestres = [
+    { desde: '2026-09-28', hasta: '2027-01-31' },
+    { desde: '2027-02-01', hasta: '2027-04-30' },
+    { desde: '2027-05-01', hasta: '2027-05-12' },
+  ];
+  assert.equal(aplicarHorario(c), null);
+  assert.equal(TRIMESTRES.length, 3);
+  assert.equal(PERIODOS.length, 4);
+  assert.equal(PERIODOS[3].id, 'curso');
+  c.trimestres.pop();
+  assert.equal(aplicarHorario(c), null);
+  assert.equal(TRIMESTRES.length, 2);
+  assert.equal(PERIODOS.length, 3);
+  assert.equal(TRIMESTRES[1].hasta, c.fin);
+  assert.equal(aplicarHorario(horarioIncluido()), null);
 });

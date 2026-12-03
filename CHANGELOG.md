@@ -6,6 +6,11 @@ Las notas de cada release del APK salen de aquí.
 
 ## [Sin publicar]
 
+## [2.9.1] - 2026-12-03
+
+### Cambiado
+- **Faltas: dos trimestres en vez de tres para el curso de IA y Big Data.** El primero va desde el inicio de curso hasta el 18 de febrero (la evaluación) y el segundo desde el 19 hasta el 12 de mayo. Un horario ya puede tener 1, 2 o 3 trimestres, y el selector de faltas se adapta; el grupo de DAM sigue con tres.
+
 ## [2.9.0] - 2026-11-30
 
 ### Añadido

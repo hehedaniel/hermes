@@ -13,6 +13,7 @@ import {
   INICIO_CURSO,
   MODULOS,
   type ModuloId,
+  PERIODOS,
   TRIMESTRES,
   type Trimestre,
   claveDia,
@@ -24,11 +25,8 @@ import {
 
 export const LIMITE_FALTAS = 0.1;
 
-export { CURSO_COMPLETO, TRIMESTRES };
+export { CURSO_COMPLETO, PERIODOS, TRIMESTRES };
 export type { Trimestre };
-
-/** Los tres trimestres y el curso entero, para el selector. */
-export const PERIODOS: Trimestre[] = [...TRIMESTRES, CURSO_COMPLETO];
 
 /** Los dos límites que se pueden mirar: 10 % (aviso por escrito) y 20 % (pierdes evaluación continua). */
 export const LIMITES = [0.1, 0.2] as const;

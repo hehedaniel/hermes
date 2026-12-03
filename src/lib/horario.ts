@@ -98,7 +98,7 @@ export const HORARIO: Record<number, ModuloId[]> = {
 };
 
 export let INICIO_CURSO = '2026-09-28';
-export let FIN_CURSO = '2027-06-22';
+export let FIN_CURSO = '2027-05-12';
 
 /** Días sin clase (fechas "YYYY-MM-DD", ambos extremos incluidos). */
 export type TipoSinClase = 'festivo' | 'vacaciones' | 'formacion' | 'excursion' | 'huelga' | 'otro';
@@ -205,18 +205,22 @@ export function sinClaseDeModulo(fecha: string, modulo: ModuloId): string | null
 export type Trimestre = { id: 1 | 2 | 3 | 'curso'; nombre: string; desde: string; hasta: string };
 
 export const TRIMESTRES: Trimestre[] = [
-  { id: 1, nombre: '1.er trimestre', desde: '2026-09-28', hasta: '2026-12-22' },
-  { id: 2, nombre: '2.º trimestre', desde: '2026-12-23', hasta: '2027-03-19' },
-  { id: 3, nombre: '3.er trimestre', desde: '2027-03-22', hasta: '2027-06-22' },
+  { id: 1, nombre: '1.er trimestre', desde: '2026-09-28', hasta: '2027-02-18' },
+  { id: 2, nombre: '2.º trimestre', desde: '2027-02-19', hasta: '2027-05-12' },
 ];
+
+const NOMBRES_TRIMESTRE = ['1.er trimestre', '2.º trimestre', '3.er trimestre'];
 
 /** Todo el curso, de seguido: la Orden de la Junta cuenta sobre la duración total del módulo. */
 export const CURSO_COMPLETO: Trimestre = {
   id: 'curso',
   nombre: 'Curso completo',
   desde: '2026-09-28',
-  hasta: '2027-06-22',
+  hasta: '2027-05-12',
 };
+
+/** Los trimestres de este grupo y el curso entero, para el selector de faltas (se actualiza solo). */
+export const PERIODOS: Trimestre[] = [...TRIMESTRES, CURSO_COMPLETO];
 
 /** Cambios de un día concreto: otro reparto de módulos por franja (null = sin clase) y/o otras horas. */
 export type CambioDia = {
@@ -314,8 +318,8 @@ export function validarHorario(d: unknown): string | null {
     if (!Array.isArray(h) || h.length !== n || !h.every((m) => esModulo(m, ids)))
       return `horario["${dia}"]: ${n} módulos válidos (${[...ids].join(', ')})`;
   }
-  if (!Array.isArray(d.trimestres) || d.trimestres.length !== 3)
-    return 'trimestres: tienen que ser 3';
+  if (!Array.isArray(d.trimestres) || d.trimestres.length < 1 || d.trimestres.length > 3)
+    return 'trimestres: tiene que haber 1, 2 o 3';
   let previo = '';
   for (const t of d.trimestres) {
     if (
@@ -481,14 +485,20 @@ export function aplicarHorario(d: unknown): string | null {
   reemplazar(EXAMENES, c.examenes ?? []);
   reemplazar(PRESENTACIONES, c.presentaciones ?? []);
   reemplazar(CHARLAS, c.charlas ?? []);
-  c.trimestres.forEach((t, i) => {
-    TRIMESTRES[i].desde = t.desde;
-    TRIMESTRES[i].hasta = t.hasta;
-  });
+  reemplazar(
+    TRIMESTRES,
+    c.trimestres.map((t, i) => ({
+      id: (i + 1) as 1 | 2 | 3,
+      nombre: NOMBRES_TRIMESTRE[i],
+      desde: t.desde,
+      hasta: t.hasta,
+    })),
+  );
   CURSO_COMPLETO.desde = c.inicio;
   CURSO_COMPLETO.hasta = c.fin;
   TRIMESTRES[0].desde = c.inicio;
-  TRIMESTRES[2].hasta = c.fin;
+  TRIMESTRES[TRIMESTRES.length - 1].hasta = c.fin;
+  reemplazar(PERIODOS, [...TRIMESTRES, CURSO_COMPLETO]);
   version++;
   oyentes.forEach((f) => f());
   return null;

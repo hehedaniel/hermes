@@ -12,15 +12,16 @@ import {
 import { horarioDelDia } from '../src/lib/horario';
 
 const T1 = TRIMESTRES[0];
-const FIN = new Date(2027, 0, 1, 12);
+const FIN = new Date(2027, 2, 1, 12); // el 1.er trimestre ya acabó (18 de febrero)
 
 test('trimestres: fechas límite', () => {
   assert.equal(TRIMESTRES[0].desde, '2026-09-28');
+  assert.equal(TRIMESTRES.length, 2);
   assert.equal(trimestreDe('2026-12-22').id, 1);
-  assert.equal(trimestreDe('2026-12-23').id, 2);
-  assert.equal(trimestreDe('2027-03-19').id, 2);
-  assert.equal(trimestreDe('2027-03-21').id, 3);
-  assert.equal(trimestreDe('2027-06-22').id, 3);
+  assert.equal(trimestreDe('2027-02-18').id, 1); // la evaluación
+  assert.equal(trimestreDe('2027-02-19').id, 2);
+  assert.equal(trimestreDe('2027-05-12').id, 2);
+  assert.equal(trimestreDe('2027-06-22').id, 2);
 });
 
 test('el 12 de octubre no hay clase y SAA no tuvo clase el 13, 19 y 20', () => {
@@ -49,7 +50,7 @@ test('total, límite y faltas por módulo', () => {
   const r = resumen({}, T1, FIN);
   // MIA: lun 3 h por semana; el resto del cálculo lo comprobamos con la suma de módulos
   const suma = Object.values(r).reduce((a, x) => a + x.total, 0);
-  assert.ok(suma > 200 && suma < 300);
+  assert.ok(suma > 250 && suma < 500);
   assert.ok(r.SAA.sinClase >= 5); // 13, 19 y 20 de octubre
   assert.equal(r.MIA.limite, r.MIA.total * 0.1);
   assert.equal(r.MIA.dadas, r.MIA.total); // trimestre acabado
