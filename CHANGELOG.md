@@ -6,6 +6,11 @@ Las notas de cada release del APK salen de aquí.
 
 ## [Sin publicar]
 
+## [2.10.0] - 2026-12-10
+
+### Añadido
+- **Descripción y contenido en los exámenes.** Un examen del calendario puede llevar una descripción y las unidades del módulo que entran. Al elegir el día, el examen enseña la descripción y los archivos de esas unidades de Moodle, que se abren con un toque. En `horario.json` se escribe con `descripcion`, `contenido` (lista de unidades, por número o parte del nombre) y `archivos` (un archivo concreto del curso y, si hace falta, sus páginas). Ya está el examen de Sistemas de Big Data del 17 de diciembre, con las págs. 13-22 de la presentación de la UD1.
+
 ## [2.9.1] - 2026-12-03
 
 ### Cambiado

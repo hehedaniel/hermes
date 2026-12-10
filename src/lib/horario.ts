@@ -111,7 +111,18 @@ export const TIPOS_SIN_CLASE: Record<TipoSinClase, string> = {
   otro: 'Sin clase',
 };
 /** Un examen (u otra fecha señalada) de un módulo: sale en el calendario y no cambia las clases. */
-export type Examen = { fecha: string; modulo: ModuloId; titulo: string; hora?: string };
+export type Examen = {
+  fecha: string;
+  modulo: ModuloId;
+  titulo: string;
+  hora?: string;
+  /** Qué entra o cómo es el examen. */
+  descripcion?: string;
+  /** Unidades del curso de Moodle de ese módulo que entran (número o parte del nombre): sus archivos salen con el examen. */
+  contenido?: string[];
+  /** Archivos concretos del curso que entran, con las páginas si no es entero. */
+  archivos?: { nombre: string; paginas?: string }[];
+};
 
 /**
  * Una presentación o defensa de un trabajo/práctica: no es un día fijo, sino una ventana
@@ -375,6 +386,25 @@ export function validarHorario(d: unknown): string | null {
         return 'examenes: cada uno necesita fecha, modulo y titulo';
       if (x.hora !== undefined && !HORA.test(String(x.hora)))
         return `examenes (${x.fecha}): hora con formato HH:MM`;
+      if (x.descripcion !== undefined && typeof x.descripcion !== 'string')
+        return `examenes (${x.fecha}): descripcion tiene que ser texto`;
+      if (
+        x.archivos !== undefined &&
+        (!Array.isArray(x.archivos) ||
+          !x.archivos.every(
+            (a) =>
+              esObjeto(a) &&
+              typeof a.nombre === 'string' &&
+              a.nombre &&
+              (a.paginas === undefined || typeof a.paginas === 'string'),
+          ))
+      )
+        return `examenes (${x.fecha}): archivos tiene que ser una lista con nombre (y páginas)`;
+      if (
+        x.contenido !== undefined &&
+        (!Array.isArray(x.contenido) || !x.contenido.every((c) => typeof c === 'string' && c))
+      )
+        return `examenes (${x.fecha}): contenido tiene que ser una lista de unidades`;
     }
   }
   if (d.presentaciones !== undefined) {

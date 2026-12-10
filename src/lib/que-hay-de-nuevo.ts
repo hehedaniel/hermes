@@ -9,6 +9,13 @@ export type NovedadVersion = { version: string; titulo: string; puntos: string[]
 
 export const NOVEDADES_APP: NovedadVersion[] = [
   {
+    version: '2.10.0',
+    titulo: 'Qué entra en cada examen',
+    puntos: [
+      'Los exámenes del calendario pueden llevar una descripción y los archivos de las unidades que entran.',
+    ],
+  },
+  {
     version: '2.9.1',
     titulo: 'Faltas por trimestres reales',
     puntos: [

@@ -200,3 +200,20 @@ test('un grupo puede tener 2 o 3 trimestres y el selector de faltas los sigue', 
   assert.equal(TRIMESTRES[1].hasta, c.fin);
   assert.equal(aplicarHorario(horarioIncluido()), null);
 });
+
+test('un examen puede llevar descripción y unidades de contenido', () => {
+  const c = horarioIncluido();
+  c.examenes = [
+    {
+      fecha: '2026-12-21',
+      modulo: 'MIA',
+      titulo: 'Examen',
+      descripcion: 'Tipo test',
+      contenido: ['1', 'Redes'],
+    },
+  ];
+  assert.equal(aplicarHorario(c), null);
+  c.examenes[0].contenido = [3 as never];
+  assert.ok(aplicarHorario(c));
+  assert.equal(aplicarHorario(horarioIncluido()), null);
+});

@@ -15,6 +15,7 @@ import { fechaEditorial, O, Punto, T, useArriba, useMovil, usePadX } from '@/com
 import { useNow } from '@/hooks/use-now';
 import type { Entrega } from '@/lib/data';
 import { dayKey, hora, MESES } from '@/lib/format';
+import { ExamenContenido } from '@/components/examen-contenido';
 import { eventosPorDia, useGoogleCal } from '@/lib/google-cal';
 import {
   AULA,
@@ -506,6 +507,7 @@ function PanelDia({
             <T k="mono" up s={9.5} ls={0.05} c={ZINC.z300}>
               {MODULOS[x.modulo].nombre}
             </T>
+            <ExamenContenido examen={x} color={COLOR_EXAMEN} />
           </View>
         ))}
 
