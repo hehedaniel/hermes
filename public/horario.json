@@ -212,7 +212,13 @@
     {
       "fecha": "2027-01-18",
       "modulo": "MIA",
-      "titulo": "Examen de Modelos de Inteligencia Artificial - RA 2.1"
+      "titulo": "Examen de Modelos de Inteligencia Artificial - RA 2.1",
+      "archivos": [
+        {
+          "nombre": "RA2.1.2. Familia de modelos.pptx",
+          "paginas": "Completo"
+        }
+      ]
     }
   ],
   "presentaciones": [
@@ -230,6 +236,12 @@
       "hasta": "2026-12-10",
       "modulo": "PIA",
       "titulo": "Presentación práctica I EDA 2026"
+    },
+    {
+      "desde": "2027-02-01",
+      "hasta": "2026-12-08",
+      "modulo": "PIA",
+      "titulo": "Presentación inicial Proyecto MIA"
     }
   ],
   "charlas": [
