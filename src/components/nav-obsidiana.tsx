@@ -12,6 +12,7 @@ import type { IconoFeather } from '@/components/anden';
 import { O, T } from '@/components/obs';
 import { useMoodle } from '@/lib/store';
 import { useEsProfesor } from '@/lib/use-es-profesor';
+import { fiesta } from '@/lib/navidad';
 
 type Ruta = {
   key: string;
@@ -263,9 +264,9 @@ export function BarraInferiorObsidiana({
                       width: ITEM,
                       height: ITEM,
                       borderRadius: ITEM / 2,
-                      backgroundColor: o.activa ? '#1B2311' : '#17171C',
+                      backgroundColor: o.activa ? fiesta('#1B2311') : fiesta('#17171C'),
                       borderWidth: 1,
-                      borderColor: o.activa ? '#43561B' : '#2B2B33',
+                      borderColor: o.activa ? fiesta('#43561B') : fiesta('#2B2B33'),
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}>

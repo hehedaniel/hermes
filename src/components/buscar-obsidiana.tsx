@@ -18,6 +18,7 @@ import { formatoTamano, useDownloads } from '@/lib/downloads';
 import { diaMes } from '@/lib/format';
 import { useAsignaturas } from '@/lib/store';
 import { useIndiceBusqueda } from '@/lib/use-busqueda';
+import { fiesta } from '@/lib/navidad';
 
 const ESTADO: Record<Estado, { texto: string; color: string }> = {
   pendiente: { texto: 'Pendiente', color: O.amber },
@@ -70,8 +71,8 @@ export function BuscarObsidiana() {
           paddingVertical: 6,
           borderRadius: 99,
           borderWidth: 1,
-          backgroundColor: activo ? O.limeWash : '#121215',
-          borderColor: activo ? O.limeLine : '#212126',
+          backgroundColor: activo ? O.limeWash : fiesta('#121215'),
+          borderColor: activo ? O.limeLine : fiesta('#212126'),
         }}>
         <T k="mono" up s={11} w={600} ls={0.05} c={activo ? O.lime : '#868694'}>
           {texto}
@@ -238,16 +239,16 @@ function Fila({ r, ultimo, movil }: { r: ResultadoBusqueda; ultimo: boolean; mov
         paddingHorizontal: 16,
         paddingVertical: 14,
         borderBottomWidth: ultimo ? 0 : 1,
-        borderBottomColor: '#1B1B22',
+        borderBottomColor: fiesta('#1B1B22'),
       }}>
       <View
         style={{
           width: 34,
           height: 34,
           borderRadius: 9,
-          backgroundColor: '#1A1A24',
+          backgroundColor: fiesta('#1A1A24'),
           borderWidth: 1,
-          borderColor: '#292934',
+          borderColor: fiesta('#292934'),
           alignItems: 'center',
           justifyContent: 'center',
         }}>

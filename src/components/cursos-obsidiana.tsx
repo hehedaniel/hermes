@@ -9,6 +9,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { Etiqueta, O, T, useArriba, useMovil, usePadX } from '@/components/obs';
 import { useMoodle, useAsignaturas } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 export function CursosObsidiana() {
   const { snapshot } = useMoodle();
@@ -71,7 +72,7 @@ export function CursosObsidiana() {
                   borderRadius: 14,
                   backgroundColor: O.card,
                   borderWidth: 1,
-                  borderColor: '#1D1D23',
+                  borderColor: fiesta('#1D1D23'),
                 }}>
                 <View
                   style={{

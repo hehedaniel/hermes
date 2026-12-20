@@ -7,6 +7,7 @@
  * su color. Está preparado para tener más temas: cada uno es un claro y un oscuro con las
  * mismas claves.
  */
+import { esNavidad, fiesta } from '../lib/navidad';
 
 export type Paleta = {
   /** Fondo de la app */
@@ -233,18 +234,18 @@ const CUADERNO_OSCURO: Paleta = {
  * una versión neutra para quien lo prefiera.
  */
 const OBSIDIANA_OSCURO: Paleta = {
-  paper: '#0A0A0C',
-  paper2: '#0C0C0E',
-  surface: '#111114',
-  surface2: '#15151A',
+  paper: fiesta('#0A0A0C'),
+  paper2: fiesta('#0C0C0E'),
+  surface: fiesta('#111114'),
+  surface2: fiesta('#15151A'),
   ink: '#FFFFFF',
   ink2: '#9393A2',
   ink3: '#6B6B77',
-  line: '#1D1D22',
-  line2: '#2B2B33',
-  brand: '#D6FF38',
+  line: fiesta('#1D1D22'),
+  line2: fiesta('#2B2B33'),
+  brand: esNavidad() ? '#FF4D5A' : '#D6FF38',
   brandInk: '#0A0A0C',
-  brandWash: '#1B2311',
+  brandWash: esNavidad() ? '#2B1216' : '#1B2311',
   urgent: '#F59E0B',
   urgentWash: '#201D14',
   stPend: '#9393A2',

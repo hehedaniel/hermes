@@ -11,6 +11,7 @@ import { VERSION } from '@/constants/version';
 import { launchUrl, MoodleError, normalizeUrl } from '@/lib/moodle';
 import { useMoodle } from '@/lib/store';
 import { onTokenPendiente, tomarTokenPendiente } from '@/lib/token-pendiente';
+import { fiesta } from '@/lib/navidad';
 
 // El login automático necesita recibir enlaces moodlemobile://: solo funciona en el APK
 const loginMovil =
@@ -50,7 +51,7 @@ function Boton({
         borderColor: principal ? O.lime : O.line2,
         opacity: disabled || cargando ? 0.5 : 1,
       }}>
-      <T w={600} s={14} c={principal ? '#0A0A0C' : O.text}>
+      <T w={600} s={14} c={principal ? fiesta('#0A0A0C') : O.text}>
         {cargando ? 'Conectando…' : texto}
       </T>
     </Pressable>

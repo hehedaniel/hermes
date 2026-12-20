@@ -36,6 +36,9 @@ import { MoodleProvider } from '@/lib/store';
 import { HorarioRemoto } from '@/lib/use-horario';
 import { DetectarRol } from '@/lib/use-es-profesor';
 import { DialogoModal } from '@/components/dialogo-modal';
+import { LucesNavidad, TrineoNavidad } from '@/components/adornos-navidad';
+import { NieveNavidad } from '@/components/nieve';
+import { esNavidad } from '@/lib/navidad';
 import { NovedadesModal } from '@/components/novedades-modal';
 import { SyncDatosProvider } from '@/lib/use-sync-datos';
 
@@ -123,6 +126,13 @@ function RootLayoutContent() {
                   <ExtractorPdf />
                   <NovedadesModal />
                   <DialogoModal />
+                  {esNavidad() ? (
+                    <>
+                      <NieveNavidad />
+                      <LucesNavidad />
+                      <TrineoNavidad />
+                    </>
+                  ) : null}
                   <Stack
                     screenOptions={{
                       headerBackButtonDisplayMode: 'minimal',

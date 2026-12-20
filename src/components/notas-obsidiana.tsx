@@ -11,6 +11,7 @@ import type { Entrega } from '@/lib/data';
 import { MESES } from '@/lib/format';
 import { type ItemNota, type NotasCurso, useNotasMoodle } from '@/lib/notas';
 import { useAsignaturas, useMoodle } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 const N = { n400: '#A3A3A3', n500: '#737373', n600: '#525252', n200: '#E5E5E5' };
 
@@ -144,7 +145,7 @@ export function NotasObsidiana() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#0B0B0D' }}
+      style={{ flex: 1, backgroundColor: fiesta('#0B0B0D') }}
       contentContainerStyle={{
         paddingHorizontal: padX,
         paddingTop: (movil ? 28 : 40) + arriba,
@@ -158,7 +159,7 @@ export function NotasObsidiana() {
             justifyContent: 'space-between',
             gap: movil ? 18 : 0,
             borderBottomWidth: 1,
-            borderBottomColor: '#17171C',
+            borderBottomColor: fiesta('#17171C'),
             paddingBottom: movil ? 24 : 36,
           }}>
           <View style={{ flex: movil ? undefined : 1 }}>
@@ -201,7 +202,7 @@ export function NotasObsidiana() {
                 style={{
                   backgroundColor: O.card,
                   borderWidth: 1,
-                  borderColor: '#1D1D23',
+                  borderColor: fiesta('#1D1D23'),
                   borderRadius: 12,
                   overflow: 'hidden',
                 }}>
@@ -324,7 +325,7 @@ export function NotasObsidiana() {
                           style={{
                             flexDirection: 'row',
                             borderBottomWidth: 1,
-                            borderBottomColor: '#1B1B22',
+                            borderBottomColor: fiesta('#1B1B22'),
                             paddingBottom: 12,
                           }}>
                           <T up s={10} w={500} ls={0.2} c={N.n500} style={{ flex: 1 }}>
@@ -371,7 +372,7 @@ export function NotasObsidiana() {
                               alignItems: 'center',
                               paddingVertical: 14,
                               borderTopWidth: idx === 0 ? 0 : 1,
-                              borderTopColor: '#17171D',
+                              borderTopColor: fiesta('#17171D'),
                             }}>
                             {movil ? (
                               <View style={{ flex: 1, paddingRight: 12 }}>
@@ -436,8 +437,8 @@ export function NotasObsidiana() {
                         paddingHorizontal: movil ? 20 : 28,
                         paddingVertical: 12,
                         borderTopWidth: 1,
-                        borderTopColor: '#17171D',
-                        backgroundColor: '#0E0E11',
+                        borderTopColor: fiesta('#17171D'),
+                        backgroundColor: fiesta('#0E0E11'),
                         flexDirection: movil ? 'column' : 'row',
                         gap: movil ? 4 : 0,
                         justifyContent: 'space-between',

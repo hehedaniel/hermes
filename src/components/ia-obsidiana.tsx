@@ -38,6 +38,7 @@ import { usePlantillas } from '@/lib/ia/plantillas';
 import { useChatIA } from '@/lib/ia/use-chat';
 import { useEntregar } from '@/lib/ia/use-entregar';
 import { useAsignaturas } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 const SUGERENCIAS = [
   'Explícame qué piden y cómo lo enfoco',
@@ -46,9 +47,9 @@ const SUGERENCIAS = [
 ];
 
 const TARJETA = {
-  backgroundColor: '#121317',
+  backgroundColor: fiesta('#121317'),
   borderWidth: 1,
-  borderColor: '#1D1F25',
+  borderColor: fiesta('#1D1F25'),
   borderRadius: 12,
 } as const;
 
@@ -219,8 +220,8 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
                         padding: 16,
                         borderRadius: 12,
                         borderWidth: 1,
-                        borderColor: pressed ? '#43561B' : '#1D1F25',
-                        backgroundColor: pressed ? '#141A0C' : '#121317',
+                        borderColor: pressed ? fiesta('#43561B') : fiesta('#1D1F25'),
+                        backgroundColor: pressed ? fiesta('#141A0C') : fiesta('#121317'),
                       })}>
                       <Feather name="star" size={14} color={O.lime} />
                       <T s={13.5} w={500} c="#E3E5ED" style={{ flex: 1 }}>
@@ -265,8 +266,8 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
               paddingTop: 12,
               paddingBottom: movil ? 12 + bottom : 20,
               borderTopWidth: 1,
-              borderTopColor: '#18191F',
-              backgroundColor: '#0D0E11',
+              borderTopColor: fiesta('#18191F'),
+              backgroundColor: fiesta('#0D0E11'),
             }}>
             <View style={{ width: '100%', maxWidth: 760, alignSelf: 'center', gap: 10 }}>
               <ScrollView
@@ -333,8 +334,8 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
                           paddingVertical: 6,
                           borderRadius: 999,
                           borderWidth: 1,
-                          backgroundColor: on ? '#1B2311' : '#121317',
-                          borderColor: on ? '#43561B' : '#26262E',
+                          backgroundColor: on ? fiesta('#1B2311') : fiesta('#121317'),
+                          borderColor: on ? fiesta('#43561B') : fiesta('#26262E'),
                         }}>
                         <Feather
                           name={on ? 'check' : 'paperclip'}
@@ -363,8 +364,8 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
                   paddingLeft: 16,
                   borderRadius: 14,
                   borderWidth: 1,
-                  borderColor: '#26262E',
-                  backgroundColor: '#111114',
+                  borderColor: fiesta('#26262E'),
+                  backgroundColor: fiesta('#111114'),
                 }}>
                 <TextInput
                   value={texto}
@@ -404,7 +405,7 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
                       height: 36,
                       borderRadius: 18,
                       borderWidth: 1,
-                      borderColor: '#2B2B33',
+                      borderColor: fiesta('#2B2B33'),
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}>
@@ -438,8 +439,8 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
             style={{
               width: 340,
               borderLeftWidth: 1,
-              borderLeftColor: '#18191F',
-              backgroundColor: '#0B0C0E',
+              borderLeftColor: fiesta('#18191F'),
+              backgroundColor: fiesta('#0B0C0E'),
             }}
             contentContainerStyle={{ padding: 24, gap: 20 }}>
             <View style={{ ...TARJETA, padding: 20, gap: 12 }}>
@@ -457,7 +458,12 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
               </View>
               {e.fecha ? (
                 <View
-                  style={{ paddingTop: 12, borderTopWidth: 1, borderTopColor: '#1A1C22', gap: 4 }}>
+                  style={{
+                    paddingTop: 12,
+                    borderTopWidth: 1,
+                    borderTopColor: fiesta('#1A1C22'),
+                    gap: 4,
+                  }}>
                   <T
                     k="mono"
                     s={11.5}
@@ -498,7 +504,7 @@ export function ChatIAObsidiana({ e }: { e: Entrega }) {
                 paddingVertical: 10,
                 borderRadius: 999,
                 borderWidth: 1,
-                borderColor: '#24272F',
+                borderColor: fiesta('#24272F'),
               }}>
               <T k="mono" up s={10} ls={0.14} c="#A4A9B6">
                 Ver la tarea completa
@@ -556,9 +562,9 @@ function Mensaje({
           paddingHorizontal: 16,
           paddingVertical: 12,
           borderRadius: 12,
-          backgroundColor: '#1B2311',
+          backgroundColor: fiesta('#1B2311'),
           borderWidth: 1,
-          borderColor: '#43561B',
+          borderColor: fiesta('#43561B'),
         }}>
         {m.texto ? (
           <T s={13.5} lh={21} c={O.white} selectable>
@@ -681,8 +687,8 @@ function ChipFormato({
         paddingVertical: 5,
         borderRadius: 999,
         borderWidth: 1,
-        backgroundColor: activo ? '#1B2311' : '#121317',
-        borderColor: activo ? '#43561B' : '#26262E',
+        backgroundColor: activo ? fiesta('#1B2311') : fiesta('#121317'),
+        borderColor: activo ? fiesta('#43561B') : fiesta('#26262E'),
       }}>
       {icono ? <Feather name={icono} size={12} color={activo ? O.lime : '#9393A2'} /> : null}
       <T

@@ -26,6 +26,7 @@ import {
 import { claveDia, FIN_CURSO, INICIO_CURSO, MODULOS, type ModuloId } from '@/lib/horario';
 import { useAsignaturas } from '@/lib/store';
 import { useFaltas } from '@/lib/use-faltas';
+import { fiesta } from '@/lib/navidad';
 
 const ordenModulos = (): ModuloId[] => Object.keys(MODULOS);
 const NIVEL = {
@@ -77,7 +78,7 @@ export function FaltasObsidiana() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#0B0B0D' }}
+      style={{ flex: 1, backgroundColor: fiesta('#0B0B0D') }}
       contentContainerStyle={{
         paddingHorizontal: padX,
         paddingTop: (movil ? 28 : 40) + arriba,
@@ -91,7 +92,7 @@ export function FaltasObsidiana() {
             justifyContent: 'space-between',
             gap: movil ? 18 : 0,
             borderBottomWidth: 1,
-            borderBottomColor: '#17171C',
+            borderBottomColor: fiesta('#17171C'),
             paddingBottom: movil ? 24 : 32,
           }}>
           <View style={{ flex: movil ? undefined : 1 }}>
@@ -185,7 +186,7 @@ export function FaltasObsidiana() {
             style={{
               width: movil ? '100%' : 380,
               borderWidth: 1,
-              borderColor: '#1F1F26',
+              borderColor: fiesta('#1F1F26'),
               borderRadius: 16,
               padding: 20,
               backgroundColor: 'rgba(15,15,19,0.6)',
@@ -289,9 +290,9 @@ function TarjetaModulo({
   return (
     <View
       style={{
-        backgroundColor: '#111114',
+        backgroundColor: fiesta('#111114'),
         borderWidth: 1,
-        borderColor: '#1F1F26',
+        borderColor: fiesta('#1F1F26'),
         borderLeftWidth: 3.5,
         borderLeftColor: color,
         borderRadius: 14,
@@ -322,7 +323,13 @@ function TarjetaModulo({
         </View>
       </View>
 
-      <View style={{ height: 5, borderRadius: 3, backgroundColor: '#1D1D22', overflow: 'hidden' }}>
+      <View
+        style={{
+          height: 5,
+          borderRadius: 3,
+          backgroundColor: fiesta('#1D1D22'),
+          overflow: 'hidden',
+        }}>
         <View style={{ height: 5, width: `${llena * 100}%`, backgroundColor: n.color }} />
       </View>
 
@@ -371,9 +378,9 @@ function FilaHora({
   return (
     <View
       style={{
-        backgroundColor: '#15151A',
+        backgroundColor: fiesta('#15151A'),
         borderWidth: 1,
-        borderColor: '#23232C',
+        borderColor: fiesta('#23232C'),
         borderLeftWidth: 3.5,
         borderLeftColor: color,
         borderRadius: 12,
@@ -408,8 +415,8 @@ function FilaHora({
                   paddingVertical: 7,
                   borderRadius: 8,
                   borderWidth: 1,
-                  backgroundColor: activa ? '#1B1B21' : 'transparent',
-                  borderColor: activa ? o.color : '#26262E',
+                  backgroundColor: activa ? fiesta('#1B1B21') : 'transparent',
+                  borderColor: activa ? o.color : fiesta('#26262E'),
                 }}>
                 <T k="mono" up s={10} w={600} ls={0.04} c={activa ? o.color : '#868694'}>
                   {o.texto}
@@ -434,8 +441,8 @@ function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPr
         paddingVertical: 6,
         borderRadius: 99,
         borderWidth: 1,
-        backgroundColor: activo ? O.limeWash : '#121215',
-        borderColor: activo ? O.limeLine : '#212126',
+        backgroundColor: activo ? O.limeWash : fiesta('#121215'),
+        borderColor: activo ? O.limeLine : fiesta('#212126'),
       }}>
       <T k="mono" up s={11} w={600} ls={0.05} c={activo ? O.lime : '#868694'}>
         {texto}
@@ -454,7 +461,7 @@ function Mini({ texto, onPress }: { texto: string; onPress: () => void }) {
         paddingVertical: 6,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: '#26262E',
+        borderColor: fiesta('#26262E'),
       }}>
       <T k="mono" up s={10} w={600} ls={0.04} c="#A3A3A3">
         {texto}
@@ -484,7 +491,7 @@ function Flecha({
         height: 32,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: '#26262E',
+        borderColor: fiesta('#26262E'),
         alignItems: 'center',
         justifyContent: 'center',
       }}>

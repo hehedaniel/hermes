@@ -24,6 +24,7 @@ import {
 } from '@/components/obs';
 import { ResumenInicio } from '@/components/resumen-inicio';
 import { useNow } from '@/hooks/use-now';
+import { esNavidad, fiesta } from '@/lib/navidad';
 import type { Entrega } from '@/lib/data';
 import { haceCuanto, hora, MESES, quedan } from '@/lib/format';
 import { useAsignaturas, useMoodle } from '@/lib/store';
@@ -106,6 +107,11 @@ export function PendientesObsidiana() {
             <Etiqueta s={10.5} ls={0.25} c="#686875" style={{ marginBottom: 4 }}>
               {fechaEditorial(hoy)}
             </Etiqueta>
+            {esNavidad(hoy) ? (
+              <T k="mono" up w={700} s={10.5} ls={0.2} c={O.lime} style={{ marginBottom: 6 }}>
+                🎄 El equipo de Hermes te desea felices fiestas
+              </T>
+            ) : null}
             <T k="serif" s={movil ? 36 : 42} lh={movil ? 44 : 52} c={O.white} ls={-0.025}>
               Pendientes
             </T>
@@ -127,8 +133,8 @@ export function PendientesObsidiana() {
               paddingVertical: 6,
               borderRadius: 99,
               borderWidth: 1,
-              borderColor: '#232328',
-              backgroundColor: '#121216',
+              borderColor: fiesta('#232328'),
+              backgroundColor: fiesta('#121216'),
             }}>
             <Feather name="refresh-cw" size={12} color="#7E7E8B" />
             <T k="mono" up s={10} ls={0.05} c="#7E7E8B">
@@ -164,8 +170,8 @@ export function PendientesObsidiana() {
               paddingVertical: 6,
               borderRadius: 99,
               borderWidth: 1,
-              backgroundColor: filtro === 'todas' ? O.limeWash : '#121215',
-              borderColor: filtro === 'todas' ? O.limeLine : '#212126',
+              backgroundColor: filtro === 'todas' ? O.limeWash : fiesta('#121215'),
+              borderColor: filtro === 'todas' ? O.limeLine : fiesta('#212126'),
             }}>
             <T k="mono" up s={11} w={600} ls={0.05} c={filtro === 'todas' ? O.lime : '#868694'}>
               Todas
@@ -185,8 +191,8 @@ export function PendientesObsidiana() {
                   paddingVertical: 6,
                   borderRadius: 99,
                   borderWidth: 1,
-                  backgroundColor: activo ? '#1A1A20' : '#121215',
-                  borderColor: activo ? '#3A3A44' : '#212126',
+                  backgroundColor: activo ? fiesta('#1A1A20') : fiesta('#121215'),
+                  borderColor: activo ? fiesta('#3A3A44') : fiesta('#212126'),
                 }}>
                 <Punto color={x.a.color} />
                 <T k="mono" s={11} c={activo ? '#D3D3DD' : '#868694'}>
@@ -277,8 +283,8 @@ export function PendientesObsidiana() {
                   paddingHorizontal: 12,
                   borderRadius: 8,
                   borderWidth: 1,
-                  borderColor: '#26262E',
-                  backgroundColor: '#141418',
+                  borderColor: fiesta('#26262E'),
+                  backgroundColor: fiesta('#141418'),
                 }}>
                 <Feather name="refresh-cw" size={14} color="#9E9EA8" />
                 <T k="mono" up s={11} w={600} ls={0.05} c={O.white}>
@@ -356,7 +362,7 @@ const ESTADO = {
   borrador: { t: 'Borrador', c: O.amber, bg: O.amberWash, b: O.amberLine },
   pendiente: { t: 'Pendiente', c: '#9393A2', bg: O.pendWash, b: O.pendLine },
   vencida: { t: 'Vencida', c: O.red, bg: '#2A1818', b: '#4A2424' },
-  entregada: { t: 'Entregada', c: '#84CC16', bg: '#171D18', b: '#212F22' },
+  entregada: { t: 'Entregada', c: '#84CC16', bg: fiesta('#171D18'), b: '#212F22' },
 } as const;
 
 function Fila({
@@ -392,7 +398,7 @@ function Fila({
       style={{
         backgroundColor: cerrada ? 'rgba(16,16,19,0.7)' : O.card,
         borderWidth: 1,
-        borderColor: cerrada ? '#1A1A20' : '#1F1F25',
+        borderColor: cerrada ? fiesta('#1A1A20') : fiesta('#1F1F25'),
         borderRadius: 12,
         padding: 16,
         paddingLeft: 20,

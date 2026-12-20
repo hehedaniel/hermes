@@ -20,6 +20,7 @@ import { useNow } from '@/hooks/use-now';
 import { useTheme, useThemePreference } from '@/hooks/use-theme';
 import { haceCuanto, quedan } from '@/lib/format';
 import { useMoodle } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 type Pestana = { name: string; titulo: string; icono: IconoFeather };
 
@@ -366,7 +367,7 @@ function Lateral({ rutas, ir }: { rutas: Rutas; ir: Ir }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   sombra1: {
-    shadowColor: '#15181A',
+    shadowColor: fiesta('#15181A'),
     shadowOpacity: 0.07,
     shadowRadius: 2,
     shadowOffset: { width: 0, height: 1 },

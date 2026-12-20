@@ -9,6 +9,7 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { Etiqueta, O, Punto, T, useArriba } from '@/components/obs';
 import { LateralObsidianaFuera } from '@/components/obs-lateral';
+import { fiesta } from '@/lib/navidad';
 
 export type Miga = { texto: string; color?: string; alPulsar?: () => void };
 
@@ -29,7 +30,7 @@ export function MarcoObsidiana({
   return (
     <View style={{ flex: 1, flexDirection: 'row', backgroundColor: O.bg }}>
       {width >= 1100 ? <LateralObsidianaFuera cursoActivo={cursoActivo} /> : null}
-      <View style={{ flex: 1, minWidth: 0, backgroundColor: '#0D0E11' }}>
+      <View style={{ flex: 1, minWidth: 0, backgroundColor: fiesta('#0D0E11') }}>
         <View
           style={{
             height: 56 + arriba,
@@ -40,7 +41,7 @@ export function MarcoObsidiana({
             gap: 16,
             paddingHorizontal: movil ? 20 : 32,
             borderBottomWidth: 1,
-            borderBottomColor: '#18191F',
+            borderBottomColor: fiesta('#18191F'),
           }}>
           <View
             style={{
@@ -119,7 +120,7 @@ export function PildoraObs({
         paddingVertical: 6,
         borderRadius: 999,
         borderWidth: 1,
-        borderColor: peligro ? '#4A2020' : '#24272F',
+        borderColor: peligro ? '#4A2020' : fiesta('#24272F'),
       }}>
       <T k="mono" up s={10} ls={0.14} c={peligro ? '#F87171' : '#A4A9B6'}>
         {texto}

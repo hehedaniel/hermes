@@ -9,6 +9,14 @@ export type NovedadVersion = { version: string; titulo: string; puntos: string[]
 
 export const NOVEDADES_APP: NovedadVersion[] = [
   {
+    version: '2.11.0',
+    titulo: 'Hermes en Navidad',
+    puntos: [
+      'Hasta el 6 de enero la app tiene look navideño: fondos verde pino, acento rojo y dorado, nieve, luces y Papá Noel cruzando la pantalla.',
+      'Se apaga sola después de Reyes.',
+    ],
+  },
+  {
     version: '2.10.0',
     titulo: 'Qué entra en cada examen',
     puntos: [

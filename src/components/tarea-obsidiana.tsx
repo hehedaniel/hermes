@@ -20,18 +20,19 @@ import { hayChat } from '@/lib/ia/chats';
 import { useAsignaturas } from '@/lib/store';
 import { AccionesEntrega, EntregaPropia } from '@/components/entrega-propia';
 import { useEsProfesor } from '@/lib/use-es-profesor';
+import { fiesta } from '@/lib/navidad';
 
 const CHIP = {
   borrador: { bg: '#271F0C', fg: '#F59E0B', borde: '#3E3113', texto: 'Borrador' },
-  pendiente: { bg: '#161619', fg: '#9393A2', borde: '#2B2B33', texto: 'Pendiente' },
-  entregada: { bg: '#1B2311', fg: '#D6FF38', borde: '#43561B', texto: 'Entregada' },
+  pendiente: { bg: fiesta('#161619'), fg: '#9393A2', borde: fiesta('#2B2B33'), texto: 'Pendiente' },
+  entregada: { bg: O.limeWash, fg: O.lime, borde: O.limeLine, texto: 'Entregada' },
   vencida: { bg: '#2A1414', fg: '#F87171', borde: '#4A2020', texto: 'Vencida' },
 } as const;
 
 const TARJETA = {
-  backgroundColor: '#121317',
+  backgroundColor: fiesta('#121317'),
   borderWidth: 1,
-  borderColor: '#1D1F25',
+  borderColor: fiesta('#1D1F25'),
   borderRadius: 12,
 } as const;
 
@@ -72,9 +73,9 @@ function FilaArchivo({ archivo }: { archivo: Archivo }) {
         justifyContent: 'space-between',
         padding: 12,
         borderRadius: 8,
-        backgroundColor: '#14161B',
+        backgroundColor: fiesta('#14161B'),
         borderWidth: 1,
-        borderColor: '#1E2027',
+        borderColor: fiesta('#1E2027'),
       }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1, minWidth: 0 }}>
         <View
@@ -82,9 +83,9 @@ function FilaArchivo({ archivo }: { archivo: Archivo }) {
             width: 32,
             height: 32,
             borderRadius: 4,
-            backgroundColor: '#1C1E25',
+            backgroundColor: fiesta('#1C1E25'),
             borderWidth: 1,
-            borderColor: '#272A33',
+            borderColor: fiesta('#272A33'),
             alignItems: 'center',
             justifyContent: 'center',
           }}>
@@ -407,7 +408,7 @@ export function TareaObsidiana({ entrega: e, nowMs }: { entrega: Entrega; nowMs:
               style={{
                 paddingTop: 12,
                 borderTopWidth: 1,
-                borderTopColor: '#1A1C22',
+                borderTopColor: fiesta('#1A1C22'),
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -432,9 +433,9 @@ export function TareaObsidiana({ entrega: e, nowMs }: { entrega: Entrega; nowMs:
       {!esProfesor ? (
         <View
           style={{
-            backgroundColor: '#121418',
+            backgroundColor: fiesta('#121418'),
             borderWidth: 1,
-            borderColor: '#2B3917',
+            borderColor: fiesta('#2B3917'),
             borderRadius: 12,
             padding: 20,
             overflow: 'hidden',
@@ -507,7 +508,7 @@ export function TareaObsidiana({ entrega: e, nowMs }: { entrega: Entrega; nowMs:
               paddingVertical: 6,
               borderRadius: 999,
               borderWidth: 1,
-              borderColor: '#24272F',
+              borderColor: fiesta('#24272F'),
             }}>
             <T k="mono" up s={10} ls={0.14} c="#A4A9B6">
               {ancho ? 'Abrir en Moodle' : 'Moodle'}

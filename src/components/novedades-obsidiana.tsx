@@ -11,6 +11,7 @@ import { useDownloads } from '@/lib/downloads';
 import { dayKey, hora, MESES } from '@/lib/format';
 import type { Novedad, TipoNovedad } from '@/lib/novedades';
 import { useAsignaturas, useMoodle } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 const ETIQUETA: Record<TipoNovedad, string> = {
   archivo: 'Material',
@@ -25,12 +26,17 @@ const ESTILO: Record<
   TipoNovedad,
   { icono: React.ComponentProps<typeof Feather>['name']; c: string; bg: string; b: string }
 > = {
-  fecha: { icono: 'calendar', c: '#E58A2D', bg: '#1C1816', b: '#2A201B' },
-  nota: { icono: 'award', c: '#B567D8', bg: '#1B151F', b: '#2B1F33' },
-  archivo: { icono: 'file-text', c: '#9AC84B', bg: '#171D18', b: '#212F22' },
-  'archivo-actualizado': { icono: 'file-text', c: '#9AC84B', bg: '#171D18', b: '#212F22' },
-  tarea: { icono: 'plus', c: '#D08832', bg: '#1B1915', b: '#2B2519' },
-  actividad: { icono: 'plus', c: '#D08832', bg: '#1B1915', b: '#2B2519' },
+  fecha: { icono: 'calendar', c: '#E58A2D', bg: fiesta('#1C1816'), b: '#2A201B' },
+  nota: { icono: 'award', c: '#B567D8', bg: fiesta('#1B151F'), b: '#2B1F33' },
+  archivo: { icono: 'file-text', c: fiesta('#9AC84B'), bg: fiesta('#171D18'), b: '#212F22' },
+  'archivo-actualizado': {
+    icono: 'file-text',
+    c: fiesta('#9AC84B'),
+    bg: fiesta('#171D18'),
+    b: '#212F22',
+  },
+  tarea: { icono: 'plus', c: '#D08832', bg: fiesta('#1B1915'), b: '#2B2519' },
+  actividad: { icono: 'plus', c: '#D08832', bg: fiesta('#1B1915'), b: '#2B2519' },
 };
 
 export function NovedadesObsidiana() {
@@ -74,7 +80,7 @@ export function NovedadesObsidiana() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#09090B' }}
+      style={{ flex: 1, backgroundColor: fiesta('#09090B') }}
       contentContainerStyle={{
         paddingHorizontal: padX,
         paddingTop: (movil ? 28 : 40) + arriba,
@@ -115,10 +121,10 @@ export function NovedadesObsidiana() {
                 paddingVertical: 6,
                 borderRadius: 99,
                 borderWidth: 1,
-                borderColor: sinLeer ? '#2B3518' : '#22222A',
-                backgroundColor: sinLeer ? '#14180F' : '#111115',
+                borderColor: sinLeer ? fiesta('#2B3518') : fiesta('#22222A'),
+                backgroundColor: sinLeer ? fiesta('#14180F') : fiesta('#111115'),
               }}>
-              <T k="mono" up s={10.5} w={600} ls={0.05} c={sinLeer ? '#BBF451' : '#9B9BA8'}>
+              <T k="mono" up s={10.5} w={600} ls={0.05} c={sinLeer ? fiesta('#BBF451') : '#9B9BA8'}>
                 {sinLeer ? `${sinLeer} sin leer` : 'Al día'}
               </T>
             </View>
@@ -133,8 +139,8 @@ export function NovedadesObsidiana() {
                 paddingVertical: 6,
                 borderRadius: 99,
                 borderWidth: 1,
-                borderColor: '#22222A',
-                backgroundColor: '#111115',
+                borderColor: fiesta('#22222A'),
+                backgroundColor: fiesta('#111115'),
                 opacity: sinLeer ? 1 : 0.5,
               }}>
               <Feather name="check" size={12} color="#9B9BA8" />
@@ -163,7 +169,7 @@ export function NovedadesObsidiana() {
                 style={{
                   flex: 1,
                   borderTopWidth: 1,
-                  borderTopColor: '#16161B',
+                  borderTopColor: fiesta('#16161B'),
                   marginHorizontal: 16,
                 }}
               />
@@ -214,7 +220,7 @@ function Tarjeta({ n }: { n: Novedad }) {
         borderRadius: 16,
         backgroundColor: O.card,
         borderWidth: 1,
-        borderColor: '#1B1B22',
+        borderColor: fiesta('#1B1B22'),
         flexDirection: 'row',
         alignItems: 'flex-start',
         gap: movil ? 12 : 16,
@@ -276,7 +282,7 @@ function Tarjeta({ n }: { n: Novedad }) {
         <T k="mono" s={11} c={n.leida ? '#575764' : '#6C6C7B'}>
           {hora(new Date(n.fecha))}
         </T>
-        <Punto color={n.leida ? '#3D3D46' : '#BBF451'} />
+        <Punto color={n.leida ? '#3D3D46' : fiesta('#BBF451')} />
       </View>
     </Pressable>
   );

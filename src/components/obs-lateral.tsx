@@ -11,6 +11,7 @@ import { useBusquedaEstado } from '@/lib/busqueda-estado';
 import { useNow } from '@/hooks/use-now';
 import { haceCuanto } from '@/lib/format';
 import { useAsignaturas, useMoodle } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 type Ruta = {
   key: string;
@@ -60,7 +61,7 @@ export function LateralObsidiana({
         width: ANCHO_LATERAL_OBS,
         backgroundColor: O.side,
         borderRightWidth: 1,
-        borderRightColor: '#1A1A1F',
+        borderRightColor: fiesta('#1A1A1F'),
         paddingVertical: 24,
         paddingHorizontal: 16,
         justifyContent: 'space-between',
@@ -113,7 +114,7 @@ export function LateralObsidiana({
                   paddingHorizontal: 12,
                   paddingVertical: 8,
                   borderRadius: 8,
-                  backgroundColor: activa ? '#141418' : 'transparent',
+                  backgroundColor: activa ? fiesta('#141418') : 'transparent',
                 }}>
                 {activa ? (
                   <View
@@ -141,7 +142,7 @@ export function LateralObsidiana({
                       width: 16,
                       height: 16,
                       borderRadius: 8,
-                      backgroundColor: '#3C4A17',
+                      backgroundColor: fiesta('#3C4A17'),
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}>
@@ -205,7 +206,7 @@ export function LateralObsidiana({
           paddingHorizontal: 8,
           paddingTop: 16,
           borderTopWidth: 1,
-          borderTopColor: '#19191D',
+          borderTopColor: fiesta('#19191D'),
         }}>
         {ajustes ? (
           <Pressable
@@ -220,7 +221,7 @@ export function LateralObsidiana({
               paddingVertical: 8,
               marginBottom: 12,
               borderRadius: 8,
-              backgroundColor: ajustes.activa ? '#141418' : 'transparent',
+              backgroundColor: ajustes.activa ? fiesta('#141418') : 'transparent',
             }}>
             <Feather name="sliders" size={16} color={ajustes.activa ? O.lime : '#7C7C88'} />
             <T s={13} w={500} c={ajustes.activa ? O.white : '#7C7C88'}>
@@ -236,7 +237,7 @@ export function LateralObsidiana({
             paddingHorizontal: 8,
             paddingVertical: 6,
             borderRadius: 8,
-            backgroundColor: '#111114',
+            backgroundColor: fiesta('#111114'),
           }}>
           <View
             style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
@@ -345,8 +346,8 @@ function CampoBuscar() {
         height: 38,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: enBuscar && consulta ? O.limeLine : '#23232A',
-        backgroundColor: '#111114',
+        borderColor: enBuscar && consulta ? O.limeLine : fiesta('#23232A'),
+        backgroundColor: fiesta('#111114'),
       }}>
       <Feather name="search" size={14} color={enBuscar && consulta ? O.lime : '#656573'} />
       <TextInput

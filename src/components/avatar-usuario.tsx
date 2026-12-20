@@ -8,6 +8,7 @@ import { Image, View } from 'react-native';
 import { T } from '@/components/obs';
 import { urlFoto } from '@/lib/profesor';
 import { useMoodle } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 type Candidato = { profileimageurl?: string };
 
@@ -45,8 +46,8 @@ export function AvatarUsuario({
   size,
   iniciales,
   fontSize,
-  fondo = '#1E1E24',
-  borde = '#2B2B34',
+  fondo = fiesta('#1E1E24'),
+  borde = fiesta('#2B2B34'),
   color = '#A4A4B2',
 }: {
   size: number;

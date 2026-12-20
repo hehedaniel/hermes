@@ -6,6 +6,7 @@ import { O, T } from '@/components/obs';
 import type { Entrega } from '@/lib/data';
 import { formatoTamano } from '@/lib/downloads';
 import { useEntregaPropia } from '@/lib/use-entrega-propia';
+import { fiesta } from '@/lib/navidad';
 
 /** Cambiar o borrar lo que ya entregaste, mientras Moodle lo permita (como «Editar entrega»). */
 export function AccionesEntrega({
@@ -17,7 +18,12 @@ export function AccionesEntrega({
   onCambiar?: () => void;
 }) {
   const { borrar, entregando } = useEntregaPropia(entrega);
-  const boton = (texto: string, icono: 'edit-2' | 'trash-2', color: string, onPress: () => void) => (
+  const boton = (
+    texto: string,
+    icono: 'edit-2' | 'trash-2',
+    color: string,
+    onPress: () => void,
+  ) => (
     <Pressable
       onPress={onPress}
       disabled={entregando}
@@ -41,7 +47,12 @@ export function AccionesEntrega({
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {onCambiar ? boton('Cambiar entrega', 'edit-2', '#E2E4EA', onCambiar) : null}
-      {boton(entrega.estado === 'borrador' ? 'Borrar borrador' : 'Borrar entrega', 'trash-2', '#F87171', borrar)}
+      {boton(
+        entrega.estado === 'borrador' ? 'Borrar borrador' : 'Borrar entrega',
+        'trash-2',
+        '#F87171',
+        borrar,
+      )}
     </View>
   );
 }
@@ -80,7 +91,7 @@ export function EntregaPropia({
                 borderRadius: 8,
                 borderWidth: 1,
                 borderColor: '#262933',
-                backgroundColor: '#0E0F13',
+                backgroundColor: fiesta('#0E0F13'),
               }}>
               <Feather name="file" size={14} color="#8E93A2" />
               <T s={12} c="#E2E4EA" style={{ flex: 1 }} numberOfLines={1}>
@@ -139,7 +150,7 @@ export function EntregaPropia({
               borderRadius: 8,
               borderWidth: 1,
               borderColor: '#262933',
-              backgroundColor: '#0E0F13',
+              backgroundColor: fiesta('#0E0F13'),
               color: '#E2E4EA',
               fontSize: 13,
               lineHeight: 20,

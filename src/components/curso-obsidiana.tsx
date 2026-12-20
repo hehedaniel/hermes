@@ -24,6 +24,7 @@ import { ETIQUETA_ROL, useMiRol } from '@/lib/rol';
 import { useEsProfesor } from '@/lib/use-es-profesor';
 import { useAsignaturas, useMoodle } from '@/lib/store';
 import { useCourseContents } from '@/lib/use-course-contents';
+import { fiesta } from '@/lib/navidad';
 
 const ICONO: Record<string, IconoFeather> = {
   assign: 'clipboard',
@@ -109,7 +110,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
 
   const cuerpo = (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#0C0C0F' }}
+      style={{ flex: 1, backgroundColor: fiesta('#0C0C0F') }}
       contentContainerStyle={{ flexGrow: 1 }}>
       <View
         style={{
@@ -117,7 +118,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
           paddingTop: movil ? 24 : 40,
           paddingBottom: 24,
           borderBottomWidth: 1,
-          borderBottomColor: '#17171D',
+          borderBottomColor: fiesta('#17171D'),
         }}>
         <View style={{ width: '100%', maxWidth: 1152, alignSelf: 'center' }}>
           <View
@@ -171,9 +172,9 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
                     width: 64,
                     height: 64,
                     borderRadius: 8,
-                    backgroundColor: '#1A1A24',
+                    backgroundColor: fiesta('#1A1A24'),
                     borderWidth: 1,
-                    borderColor: '#292934',
+                    borderColor: fiesta('#292934'),
                     alignItems: 'center',
                     justifyContent: 'center',
                     overflow: 'hidden',
@@ -201,7 +202,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
               {elementos} {elementos === 1 ? 'Elemento' : 'Elementos'}
             </Etiqueta>
             {rol ? (
-              <Etiqueta s={10} ls={0.14} w={500} c={rol === 'alumno' ? '#9393A2' : '#E2F17D'}>
+              <Etiqueta s={10} ls={0.14} w={500} c={rol === 'alumno' ? '#9393A2' : O.limeSoft}>
                 Rol: {ETIQUETA_ROL[rol]}
               </Etiqueta>
             ) : null}
@@ -228,7 +229,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
             <View
               style={{
                 borderWidth: 1,
-                borderColor: '#1A1A22',
+                borderColor: fiesta('#1A1A22'),
                 borderRadius: 12,
                 backgroundColor: 'rgba(14,14,18,0.7)',
                 overflow: 'hidden',
@@ -241,7 +242,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
                   paddingHorizontal: 20,
                   paddingVertical: 12,
                   borderBottomWidth: 1,
-                  borderBottomColor: '#191921',
+                  borderBottomColor: fiesta('#191921'),
                   backgroundColor: 'rgba(17,17,22,0.6)',
                 }}>
                 <Etiqueta s={10} ls={0.18} w={400} c="#696976">
@@ -285,7 +286,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
                   paddingHorizontal: 16,
                   borderRadius: 12,
                   borderWidth: 1,
-                  borderColor: '#181820',
+                  borderColor: fiesta('#181820'),
                   backgroundColor: 'rgba(14,14,18,0.4)',
                 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -305,7 +306,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
             <View
               style={{
                 borderWidth: 1,
-                borderColor: '#1A1A22',
+                borderColor: fiesta('#1A1A22'),
                 borderRadius: 12,
                 backgroundColor: 'rgba(14,14,18,0.7)',
                 padding: 20,
@@ -346,8 +347,8 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
                     paddingVertical: 8,
                     borderRadius: 8,
                     borderWidth: 1,
-                    borderColor: '#26262E',
-                    backgroundColor: '#141418',
+                    borderColor: fiesta('#26262E'),
+                    backgroundColor: fiesta('#141418'),
                     alignItems: 'center',
                   }}>
                   <T k="mono" up s={10.5} w={600} ls={0.05} c={O.white}>
@@ -362,7 +363,7 @@ export function CursoObsidiana({ cursoId, nombre }: { cursoId: number; nombre?: 
               <View
                 style={{
                   borderWidth: 1,
-                  borderColor: '#262E19',
+                  borderColor: fiesta('#262E19'),
                   borderRadius: 12,
                   backgroundColor: 'rgba(17,20,14,0.4)',
                   padding: 20,
@@ -439,7 +440,7 @@ function BloqueFila({
   const n = bloque.modulos.length;
 
   return (
-    <View style={{ borderBottomWidth: ultimo ? 0 : 1, borderBottomColor: '#1B1B22' }}>
+    <View style={{ borderBottomWidth: ultimo ? 0 : 1, borderBottomColor: fiesta('#1B1B22') }}>
       <Pressable
         onPress={() => setAbierto((v) => !v)}
         accessibilityRole="button"
@@ -506,7 +507,7 @@ function BloqueFila({
                     <Etiqueta s={10} ls={0.14} w={500} c="#8E8E9C">
                       {m.grupo}
                     </Etiqueta>
-                    <View style={{ flex: 1, height: 1, backgroundColor: '#1B1B22' }} />
+                    <View style={{ flex: 1, height: 1, backgroundColor: fiesta('#1B1B22') }} />
                   </View>
                 ) : null}
                 <ModuloFila modulo={m} entregas={entregas} />
@@ -550,7 +551,7 @@ function Fila({
         borderRadius: 8,
         backgroundColor: 'rgba(20,20,26,0.6)',
         borderWidth: 1,
-        borderColor: '#1E1E28',
+        borderColor: fiesta('#1E1E28'),
       }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, flex: 1, minWidth: 0 }}>
         <View
@@ -558,7 +559,7 @@ function Fila({
             width: 32,
             height: 32,
             borderRadius: 8,
-            backgroundColor: '#1A1A24',
+            backgroundColor: fiesta('#1A1A24'),
             borderWidth: 1,
             borderColor: '#232330',
             alignItems: 'center',

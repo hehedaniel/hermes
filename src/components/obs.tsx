@@ -15,13 +15,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ANCHO_ESCRITORIO, FAMILIA_OBSIDIANA } from '@/constants/theme';
 
-export const O = {
-  bg: '#0A0A0C',
-  side: '#0C0C0E',
-  card: '#111114',
-  card2: '#15151A',
-  line: '#1D1D22',
-  line2: '#26262E',
+import { esNavidad, fiesta } from '@/lib/navidad';
+
+const BASE = {
+  bg: fiesta('#0A0A0C'),
+  side: fiesta('#0C0C0E'),
+  card: fiesta('#111114'),
+  card2: fiesta('#15151A'),
+  line: fiesta('#1D1D22'),
+  line2: fiesta('#26262E'),
   white: '#FFFFFF',
   text: '#E2E2E8',
   t2: '#9393A2',
@@ -33,11 +35,23 @@ export const O = {
   amber: '#F59E0B',
   amberWash: '#201D14',
   amberLine: '#443818',
-  pendWash: '#161619',
-  pendLine: '#2B2B33',
+  pendWash: fiesta('#161619'),
+  pendLine: fiesta('#2B2B33'),
   green: '#34D399',
   red: '#F87171',
-} as const;
+  limeSoft: '#E2F17D',
+};
+
+/** En Navidad el verde lima pasa a rojo navideño (y el realce a dorado) en toda la app. */
+const DORADO: Partial<typeof BASE> = {
+  lime: '#FF4D5A',
+  limeWash: '#2B1216',
+  limeLine: '#72232C',
+  limeSoft: '#FFD54A',
+  amberWash: '#2A200E',
+};
+
+export const O: Record<keyof typeof BASE, string> = esNavidad() ? { ...BASE, ...DORADO } : BASE;
 
 /** Móvil (< 1100 px) o escritorio: el diseño Obsidiana tiene dos composiciones. */
 export function useMovil() {

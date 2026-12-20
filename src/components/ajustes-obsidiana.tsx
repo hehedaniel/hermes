@@ -53,6 +53,7 @@ import {
 } from '@/lib/ia/proveedores';
 import { useMoodle } from '@/lib/store';
 import { useEsProfesor } from '@/lib/use-es-profesor';
+import { fiesta } from '@/lib/navidad';
 
 const Z = {
   z100: '#F4F4F5',
@@ -61,7 +62,7 @@ const Z = {
   z400: '#A1A1AA',
   z500: '#71717A',
   z600: '#52525B',
-  z800: '#27272A',
+  z800: fiesta('#27272A'),
 };
 const CAMBIOS_URL = 'https://github.com/hehedaniel/hermes/blob/main/CHANGELOG.md';
 const ANTELACIONES = [48, 24, 12, 3, 2, 1];
@@ -74,14 +75,15 @@ export function AjustesObsidiana() {
   const padX = width < 500 ? 20 : movil ? 28 : width >= 1280 ? 80 : width >= 900 ? 56 : 32;
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#0A0A0C' }}
+      style={{ flex: 1, backgroundColor: fiesta('#0A0A0C') }}
       contentContainerStyle={{
         paddingHorizontal: padX,
         paddingTop: (movil ? 28 : 40) + arriba,
         paddingBottom: 40,
       }}>
       <View style={{ width: '100%', maxWidth: 896, alignSelf: 'center', gap: movil ? 24 : 40 }}>
-        <View style={{ borderBottomWidth: 1, borderBottomColor: '#1C1C22', paddingBottom: 32 }}>
+        <View
+          style={{ borderBottomWidth: 1, borderBottomColor: fiesta('#1C1C22'), paddingBottom: 32 }}>
           <T k="mono" w={600} up s={11} ls={0.24} c={Z.z500} style={{ marginBottom: 6 }}>
             Preferencias
           </T>
@@ -142,9 +144,9 @@ function Tarjeta({
   return (
     <View
       style={{
-        backgroundColor: '#121215',
+        backgroundColor: fiesta('#121215'),
         borderWidth: 1,
-        borderColor: '#202026',
+        borderColor: fiesta('#202026'),
         borderRadius: 16,
         padding: movil ? 20 : 28,
       }}>
@@ -190,7 +192,7 @@ function Interruptor({
         width: 44,
         height: 24,
         borderRadius: 12,
-        backgroundColor: value ? '#9BC63B' : Z.z800,
+        backgroundColor: value ? fiesta('#9BC63B') : Z.z800,
         justifyContent: 'center',
         opacity: disabled ? 0.5 : 1,
       }}>
@@ -199,7 +201,7 @@ function Interruptor({
           width: 20,
           height: 20,
           borderRadius: 10,
-          backgroundColor: value ? '#09090B' : '#A1A1AA',
+          backgroundColor: value ? fiesta('#09090B') : '#A1A1AA',
           marginLeft: value ? 22 : 2,
         }}
       />
@@ -228,7 +230,7 @@ function Fila({
         paddingTop: borde ? 20 : 0,
         marginTop: borde ? 20 : 0,
         borderTopWidth: borde ? 1 : 0,
-        borderTopColor: '#1D1D23',
+        borderTopColor: fiesta('#1D1D23'),
       }}>
       <View style={{ flex: 1 }}>
         <T w={500} s={14} lh={20} c={Z.z200}>
@@ -264,10 +266,16 @@ function Chip({
         paddingVertical: 6,
         borderRadius: 99,
         borderWidth: 1,
-        backgroundColor: activo ? '#222A16' : '#16161C',
+        backgroundColor: activo ? fiesta('#222A16') : fiesta('#16161C'),
         borderColor: activo ? 'rgba(63,98,18,0.8)' : Z.z800,
       }}>
-      <T k="mono" up s={12} w={activo ? 600 : 400} ls={0.05} c={activo ? '#A3E635' : Z.z400}>
+      <T
+        k="mono"
+        up
+        s={12}
+        w={activo ? 600 : 400}
+        ls={0.05}
+        c={activo ? fiesta('#A3E635') : Z.z400}>
         {texto}
       </T>
     </Pressable>
@@ -297,7 +305,7 @@ function Boton({
         borderRadius: 12,
         borderWidth: 1,
         borderColor: Z.z800,
-        backgroundColor: '#16161B',
+        backgroundColor: fiesta('#16161B'),
         opacity: disabled ? 0.5 : 1,
       }}>
       <T k="mono" up s={12} ls={0.05} c={peligro ? '#FB7185' : Z.z300}>
@@ -308,7 +316,7 @@ function Boton({
 }
 
 const campo = {
-  backgroundColor: '#17171D',
+  backgroundColor: fiesta('#17171D'),
   borderWidth: 1,
   borderColor: 'rgba(39,39,42,0.9)',
   borderRadius: 12,
@@ -436,7 +444,7 @@ function Notificaciones() {
             marginTop: 20,
             paddingTop: 20,
             borderTopWidth: 1,
-            borderTopColor: '#1D1D23',
+            borderTopColor: fiesta('#1D1D23'),
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -478,7 +486,7 @@ function GoogleCalendar() {
       {url ? (
         <View
           style={{
-            backgroundColor: '#17171D',
+            backgroundColor: fiesta('#17171D'),
             borderWidth: 1,
             borderColor: 'rgba(39,39,42,0.8)',
             borderRadius: 12,
@@ -738,7 +746,7 @@ function Asistente() {
                     paddingHorizontal: 12,
                     paddingVertical: 6,
                     borderRadius: 99,
-                    backgroundColor: '#202715',
+                    backgroundColor: fiesta('#202715'),
                     borderWidth: 1,
                     borderColor: 'rgba(63,98,18,0.8)',
                   }}>
@@ -801,7 +809,7 @@ function Asistente() {
                   borderWidth: 1,
                   borderColor: Z.z800,
                   borderRadius: 12,
-                  backgroundColor: '#17171D',
+                  backgroundColor: fiesta('#17171D'),
                   overflow: 'hidden',
                   maxHeight: 260,
                 }}>
@@ -814,13 +822,14 @@ function Asistente() {
                         paddingHorizontal: 14,
                         paddingVertical: 9,
                         borderTopWidth: i ? 1 : 0,
-                        borderTopColor: '#1D1D23',
-                        backgroundColor: m.id === modeloDe(config) ? '#202715' : 'transparent',
+                        borderTopColor: fiesta('#1D1D23'),
+                        backgroundColor:
+                          m.id === modeloDe(config) ? fiesta('#202715') : 'transparent',
                       }}>
                       <T
                         k="mono"
                         s={12}
-                        c={m.id === modeloDe(config) ? '#BEF264' : Z.z200}
+                        c={m.id === modeloDe(config) ? fiesta('#BEF264') : Z.z200}
                         numberOfLines={1}>
                         {m.id}
                       </T>
@@ -837,7 +846,7 @@ function Asistente() {
             style={{
               paddingTop: 12,
               borderTopWidth: 1,
-              borderTopColor: '#1D1D23',
+              borderTopColor: fiesta('#1D1D23'),
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -952,7 +961,7 @@ function Cuenta({ n }: { n: number }) {
           style={{
             paddingTop: 16,
             borderTopWidth: 1,
-            borderTopColor: '#1D1D23',
+            borderTopColor: fiesta('#1D1D23'),
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -998,7 +1007,7 @@ function Cuenta({ n }: { n: number }) {
           style={{
             paddingTop: 16,
             borderTopWidth: 1,
-            borderTopColor: '#1D1D23',
+            borderTopColor: fiesta('#1D1D23'),
             gap: 10,
           }}>
           <View

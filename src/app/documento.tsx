@@ -12,6 +12,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Fonts, Radii, Spacing } from '@/constants/theme';
 import { useTheme, useThemePreference } from '@/hooks/use-theme';
 import { getDocumentoActual } from '@/lib/ia/documento-actual';
+import { fiesta } from '@/lib/navidad';
 
 /** Un documento de texto o código que ha generado la IA (los PDF van al visor). */
 export default function DocumentoScreen() {
@@ -28,7 +29,10 @@ export default function DocumentoScreen() {
       <>
         <Stack.Screen options={{ headerShown: false }} />
         <MarcoObsidiana
-          migas={[{ texto: 'Asistente', alPulsar: () => router.back() }, { texto: doc?.nombre ?? 'Documento' }]}
+          migas={[
+            { texto: 'Asistente', alPulsar: () => router.back() },
+            { texto: doc?.nombre ?? 'Documento' },
+          ]}
           derecha={
             contenido ? (
               <Pressable
@@ -36,7 +40,16 @@ export default function DocumentoScreen() {
                   await Clipboard.setStringAsync(contenido);
                   setCopiado(true);
                 }}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: '#24272F' }}>
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 6,
+                  paddingHorizontal: 14,
+                  paddingVertical: 6,
+                  borderRadius: 999,
+                  borderWidth: 1,
+                  borderColor: fiesta('#24272F'),
+                }}>
                 <Feather name={copiado ? 'check' : 'copy'} size={12} color="#797E8D" />
                 <T k="mono" up s={10} ls={0.14} c="#A4A9B6">
                   {copiado ? 'Copiado' : 'Copiar'}
@@ -44,7 +57,8 @@ export default function DocumentoScreen() {
               </Pressable>
             ) : undefined
           }>
-          <ScrollView contentContainerStyle={{ paddingHorizontal: padX, paddingVertical: movil ? 24 : 40 }}>
+          <ScrollView
+            contentContainerStyle={{ paddingHorizontal: padX, paddingVertical: movil ? 24 : 40 }}>
             <View style={{ width: '100%', maxWidth: 960, alignSelf: 'center', gap: 24 }}>
               <View style={{ gap: 10 }}>
                 <Etiqueta c={O.lime} s={10} ls={0.2}>
@@ -59,9 +73,17 @@ export default function DocumentoScreen() {
                   </T>
                 ) : null}
               </View>
-              <View style={{ backgroundColor: '#121317', borderWidth: 1, borderColor: '#1D1F25', borderRadius: 12, padding: 24 }}>
+              <View
+                style={{
+                  backgroundColor: fiesta('#121317'),
+                  borderWidth: 1,
+                  borderColor: fiesta('#1D1F25'),
+                  borderRadius: 12,
+                  padding: 24,
+                }}>
                 <T k="mono" s={12.5} lh={20} c="#C3C7D2" selectable>
-                  {contenido ?? 'No hay ningún documento que mostrar. Vuelve al asistente y genera uno para verlo aquí.'}
+                  {contenido ??
+                    'No hay ningún documento que mostrar. Vuelve al asistente y genera uno para verlo aquí.'}
                 </T>
               </View>
             </View>
@@ -90,7 +112,8 @@ export default function DocumentoScreen() {
                   {doc?.nombre}
                 </ThemedText>
                 <ThemedText type="meta" themeColor="ink2">
-                  Documento generado por Hermes · {contenido.length.toLocaleString('es-ES')} caracteres
+                  Documento generado por Hermes · {contenido.length.toLocaleString('es-ES')}{' '}
+                  caracteres
                 </ThemedText>
               </View>
               <Pressable
@@ -101,7 +124,10 @@ export default function DocumentoScreen() {
                   await Clipboard.setStringAsync(contenido);
                   setCopiado(true);
                 }}
-                style={[styles.copiar, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+                style={[
+                  styles.copiar,
+                  { borderColor: theme.line, backgroundColor: theme.surface },
+                ]}>
                 <Feather name={copiado ? 'check' : 'copy'} size={16} color={theme.ink2} />
               </Pressable>
             </View>

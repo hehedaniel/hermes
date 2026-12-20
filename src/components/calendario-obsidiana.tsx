@@ -33,6 +33,7 @@ import {
 } from '@/lib/horario';
 import { useHorario } from '@/lib/use-horario';
 import { useAsignaturas, useMoodle } from '@/lib/store';
+import { fiesta } from '@/lib/navidad';
 
 const DIA = 86400000;
 const ZINC = {
@@ -122,7 +123,7 @@ export function CalendarioObsidiana() {
   const hoyKey = dayKey(hoy);
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#0C0C0E', minWidth: 0 }}>
+    <View style={{ flex: 1, backgroundColor: fiesta('#0C0C0E'), minWidth: 0 }}>
       {/* Cabecera */}
       <View
         style={{
@@ -130,7 +131,7 @@ export function CalendarioObsidiana() {
           paddingTop: 28 + arriba,
           paddingBottom: 20,
           borderBottomWidth: 1,
-          borderBottomColor: '#18181D',
+          borderBottomColor: fiesta('#18181D'),
           flexDirection: movil ? 'column' : 'row',
           alignItems: 'flex-start',
           justifyContent: 'space-between',
@@ -166,11 +167,11 @@ export function CalendarioObsidiana() {
             borderRadius: 99,
             borderWidth: 1,
             marginTop: movil ? 0 : 8,
-            borderColor: google.url ? '#2B2F21' : '#26262E',
-            backgroundColor: google.url ? '#141710' : '#121216',
+            borderColor: google.url ? '#2B2F21' : fiesta('#26262E'),
+            backgroundColor: google.url ? fiesta('#141710') : fiesta('#121216'),
           }}>
           <Punto color={google.url ? '#84CC16' : ZINC.z600} />
-          <T k="mono" up s={10.5} w={500} ls={0.05} c={google.url ? '#A9BA6B' : ZINC.z500}>
+          <T k="mono" up s={10.5} w={500} ls={0.05} c={google.url ? fiesta('#A9BA6B') : ZINC.z500}>
             {google.url ? 'Google Calendar' : 'Conectar Google Calendar'}
           </T>
         </Pressable>
@@ -214,7 +215,7 @@ export function CalendarioObsidiana() {
                       height: 28,
                       borderRadius: 14,
                       borderWidth: 1,
-                      borderColor: '#222228',
+                      borderColor: fiesta('#222228'),
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}>
@@ -231,17 +232,17 @@ export function CalendarioObsidiana() {
             <View
               style={{
                 borderWidth: 1,
-                borderColor: '#1F1F25',
+                borderColor: fiesta('#1F1F25'),
                 borderRadius: 12,
                 overflow: 'hidden',
-                backgroundColor: '#0D0D10',
+                backgroundColor: fiesta('#0D0D10'),
                 minHeight: movil ? 0 : 580,
               }}>
               <View
                 style={{
                   flexDirection: 'row',
                   borderBottomWidth: 1,
-                  borderBottomColor: '#1F1F25',
+                  borderBottomColor: fiesta('#1F1F25'),
                 }}>
                 {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => (
                   <View key={d} style={{ flex: 1, paddingVertical: 10, alignItems: 'center' }}>
@@ -289,9 +290,9 @@ export function CalendarioObsidiana() {
                           justifyContent: 'space-between',
                           borderLeftWidth: di === 0 ? 0 : 1,
                           borderTopWidth: si === 0 ? 0 : 1,
-                          borderColor: '#1F1F25',
+                          borderColor: fiesta('#1F1F25'),
                           backgroundColor: sel
-                            ? '#1C1D22'
+                            ? fiesta('#1C1D22')
                             : examenes.length
                               ? 'rgba(255,23,68,0.13)'
                               : presentaciones.length
@@ -303,7 +304,7 @@ export function CalendarioObsidiana() {
                           ...(sel
                             ? {
                                 borderWidth: 2,
-                                borderColor: examenes.length ? COLOR_EXAMEN : '#2B2C34',
+                                borderColor: examenes.length ? COLOR_EXAMEN : fiesta('#2B2C34'),
                               }
                             : null),
                         }}>
@@ -321,11 +322,11 @@ export function CalendarioObsidiana() {
                                 borderRadius: 10,
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                backgroundColor: sel ? '#E2F17D' : 'transparent',
+                                backgroundColor: sel ? O.limeSoft : 'transparent',
                                 borderWidth: sel ? 0 : 1,
-                                borderColor: '#E2F17D',
+                                borderColor: O.limeSoft,
                               }}>
-                              <T w={700} s={11} c={sel ? '#141708' : '#E2F17D'}>
+                              <T w={700} s={11} c={sel ? '#141708' : O.limeSoft}>
                                 {d.getDate()}
                               </T>
                             </View>
@@ -465,8 +466,8 @@ function PanelDia({
           : {
               width: 390,
               borderLeftWidth: 1,
-              borderLeftColor: '#19191E',
-              backgroundColor: '#0C0C0F',
+              borderLeftColor: fiesta('#19191E'),
+              backgroundColor: fiesta('#0C0C0F'),
               flexGrow: 0,
             }
       }
@@ -474,7 +475,7 @@ function PanelDia({
       <View
         style={{
           borderWidth: 1,
-          borderColor: '#1F1F26',
+          borderColor: fiesta('#1F1F26'),
           borderRadius: 16,
           padding: 20,
           backgroundColor: 'rgba(15,15,19,0.6)',
@@ -596,9 +597,9 @@ function PanelDia({
                     <View
                       style={{
                         flex: 1,
-                        backgroundColor: '#15151A',
+                        backgroundColor: fiesta('#15151A'),
                         borderWidth: 1,
-                        borderColor: '#23232C',
+                        borderColor: fiesta('#23232C'),
                         borderLeftWidth: 3.5,
                         borderLeftColor: color,
                         borderRadius: 12,
@@ -628,7 +629,7 @@ function PanelDia({
                         style={{
                           flex: 1,
                           borderBottomWidth: 1,
-                          borderBottomColor: '#24242E',
+                          borderBottomColor: fiesta('#24242E'),
                           borderStyle: 'dashed',
                         }}
                       />
@@ -683,7 +684,12 @@ function PanelDia({
 
         {google.url ? (
           <View
-            style={{ marginTop: 24, paddingTop: 20, borderTopWidth: 1, borderTopColor: '#1A1A22' }}>
+            style={{
+              marginTop: 24,
+              paddingTop: 20,
+              borderTopWidth: 1,
+              borderTopColor: fiesta('#1A1A22'),
+            }}>
             <T w={600} up s={9} ls={0.2} c={ZINC.z500} style={{ marginBottom: 10 }}>
               Desde tu Google Calendar
             </T>
@@ -702,9 +708,9 @@ function PanelDia({
                       justifyContent: 'space-between',
                       padding: 12,
                       borderRadius: 12,
-                      backgroundColor: '#141418',
+                      backgroundColor: fiesta('#141418'),
                       borderWidth: 1,
-                      borderColor: '#212128',
+                      borderColor: fiesta('#212128'),
                     }}>
                     <View
                       style={{
@@ -737,7 +743,7 @@ function PanelDia({
       <View
         style={{
           borderWidth: 1,
-          borderColor: '#1F1F26',
+          borderColor: fiesta('#1F1F26'),
           borderRadius: 16,
           padding: 20,
           backgroundColor: 'rgba(15,15,19,0.4)',
@@ -770,9 +776,9 @@ function PanelDia({
                     gap: 10,
                     padding: 12,
                     borderRadius: 12,
-                    backgroundColor: '#15151A',
+                    backgroundColor: fiesta('#15151A'),
                     borderWidth: 1,
-                    borderColor: '#23232C',
+                    borderColor: fiesta('#23232C'),
                     borderLeftWidth: 3.5,
                     borderLeftColor: a.color,
                   }}>

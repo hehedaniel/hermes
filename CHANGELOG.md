@@ -6,6 +6,11 @@ Las notas de cada release del APK salen de aquí.
 
 ## [Sin publicar]
 
+## [2.11.0] - 2026-12-20
+
+### Añadido
+- **Hermes en Navidad.** Del 1 de diciembre al 6 de enero la app se viste de fiesta sola: los fondos, las tarjetas y las líneas se tiñen de verde pino, el color de acento pasa del verde lima al rojo navideño con detalles dorados, cae nieve suave, una tira de luces de colores parpadea en el borde de arriba, Papá Noel cruza la pantalla en su trineo con los renos de vez en cuando y Pendientes te felicita las fiestas de parte del equipo de Hermes. Los adornos no tapan ni bloquean nada y la nieve se apaga si tienes activada la opción de reducir animaciones del sistema. Pasada la fecha vuelve todo a la normalidad.
+
 ## [2.10.0] - 2026-12-10
 
 ### Añadido
